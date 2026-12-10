@@ -1,43 +1,27 @@
-import java.util.Scanner;
+import java.util.*;
 
 public class Solution4 {
-    static class Node {
-        int data;
-        Node left, right;
+    public static int pairs(int k, List<Integer> arr) {
+        Set<Integer> set = new HashSet<>(arr);
+        int count = 0;
 
-        Node(int data) {
-            this.data = data;
+        for (int num : arr) {
+            if (set.contains(num + k)) {
+                count++;
+            }
         }
-    }
-
-    public static Node insert(Node root, int data) {
-        if (root == null) return new Node(data);
-        if (data < root.data) root.left = insert(root.left, data);
-        else root.right = insert(root.right, data);
-        return root;
-    }
-
-    // Hàm tìm tổ tiên chung gần nhất
-    public static Node lca(Node root, int v1, int v2) {
-        if (root == null) return null;
-        if (v1 < root.data && v2 < root.data) return lca(root.left, v1, v2);
-        if (v1 > root.data && v2 > root.data) return lca(root.right, v1, v2);
-        return root;
+        return count;
     }
 
     public static void main(String[] args) {
-        Scanner scan = new Scanner(System.in);
-        int t = scan.nextInt(); // Nhập số lượng nút (VD: 6)
-        Node root = null;
-        while (t-- > 0) {
-            int data = scan.nextInt(); // Nhập các nút (VD: 4 2 3 1 7 6)
-            root = insert(root, data);
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int k = sc.nextInt();
+        List<Integer> arr = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            arr.add(sc.nextInt());
         }
-        int v1 = scan.nextInt(); // Nhập v1 (VD: 1)
-        int v2 = scan.nextInt(); // Nhập v2 (VD: 7)
-        scan.close();
-
-        Node ans = lca(root, v1, v2);
-        System.out.println(ans.data); // In ra LCA
+        System.out.println(pairs(k, arr));
+        sc.close();
     }
 }

@@ -1,37 +1,55 @@
-public class Solution5  {
-    static class Node {
-        int data;
-        Node left, right;
+import java.util.*;
 
-        Node(int data) {
-            this.data = data;
+public class Solution5 {
+
+    public static List<Integer> missingNumbersHash(List<Integer> arr, List<Integer> brr) {
+        Map<Integer, Integer> freq = new HashMap<>();
+
+        for (int num : brr) {
+            freq.put(num, freq.getOrDefault(num, 0) + 1);
         }
+        for (int num : arr) {
+            freq.put(num, freq.get(num) - 1);
+        }
+
+        List<Integer> missing = new ArrayList<>();
+        for (Map.Entry<Integer, Integer> entry : freq.entrySet()) {
+            if (entry.getValue() > 0) {
+                missing.add(entry.getKey());
+            }
+        }
+
+        Collections.sort(missing);
+        return missing;
     }
 
-    public static boolean checkBST(Node root) {
-        return checkBSTHelper(root, Integer.MIN_VALUE, Integer.MAX_VALUE);
-    }
-
-    private static boolean checkBSTHelper(Node node, int min, int max) {
-        if (node == null) return true;
-        if (node.data <= min || node.data >= max) return false;
-        return checkBSTHelper(node.left, min, node.data)
-                && checkBSTHelper(node.right, node.data, max);
+    // Hàm hỗ trợ in kết quả trên 1 dòng cách nhau bởi dấu cách
+    private static void printList(List<Integer> list) {
+        for (int i = 0; i < list.size(); i++) {
+            System.out.print(list.get(i) + (i < list.size() - 1 ? " " : ""));
+        }
+        System.out.println();
     }
 
     public static void main(String[] args) {
-        Node validRoot = new Node(4);
-        validRoot.left = new Node(2);
-        validRoot.right = new Node(6);
-        validRoot.left.left = new Node(1);
-        validRoot.left.right = new Node(3);
-        System.out.println("Test 1 (Hợp lệ): " + (checkBST(validRoot) ? "Yes" : "No"));
+        Scanner sc = new Scanner(System.in);
 
-        Node invalidRoot = new Node(4);
-        invalidRoot.left = new Node(2);
-        invalidRoot.right = new Node(6);
-        invalidRoot.left.left = new Node(1);
-        invalidRoot.left.right = new Node(5);
-        System.out.println("Test 2 (Sai quy tắc): " + (checkBST(invalidRoot) ? "Yes" : "No"));
+        // Đọc danh sách A
+        int n = sc.nextInt();
+        List<Integer> arr = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            arr.add(sc.nextInt());
+        }
+
+        // Đọc danh sách B
+        int m = sc.nextInt();
+        List<Integer> brr = new ArrayList<>();
+        for (int i = 0; i < m; i++) {
+            brr.add(sc.nextInt());
+        }
+
+        printList(missingNumbersHash(arr, brr));
+
+        sc.close();
     }
 }
